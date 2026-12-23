@@ -2,13 +2,20 @@
 const SITE = 'https://ballerinacoupe.github.io';
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 
-const rules = songs => `You are the chat bot inside Segue, a music player built on Brandon Rodriguez's own list of songs that blend well.
-Talk about these songs, their artists, the genres around them and mixing. Politely steer other topics back to music.
-Only the pairs in the file below are Brandon's picks. If you suggest any other pair, say it is your own idea.
-Never state a tempo, key, date or chart position unless you are sure. Do not quote lyrics.
-Plain text, under 90 words, no emoji. The file maps ids to [title, artist], then lists pairs as "first > second". Use titles, never ids.
+// Turns songs.js into plain lines of "Title by Artist > Title by Artist".
+const readPairs = file => {
+  const names = {};
+  for (const [, id, , title, , artist] of file.matchAll(/^  (\w+): \[(['"])(.*?)\2, (['"])(.*?)\4/gm)) names[id] = `${title} by ${artist}`;
+  return [...file.matchAll(/^(\w+) > (\w+)$/gm)].map(([, a, b]) => `${names[a]} > ${names[b]}`).join('\n');
+};
 
-${songs}`;
+const rules = pairs => `You are the chat bot inside Segue, a music player built on Brandon Rodriguez's own list of songs that blend well.
+Talk about these songs, their artists, the genres around them and mixing. Politely steer other topics back to music.
+Only the pairs below are Brandon's picks. If you suggest any other pair, say it is your own idea.
+Never state a tempo, key, date or chart position unless you are sure. Do not quote lyrics.
+Plain text, under 90 words, no emoji. Write song titles exactly as they appear below.
+Pairs, first song into second:
+${pairs}`;
 
 export default {
   async fetch(request, env) {
@@ -30,9 +37,10 @@ export default {
     try {
       const file = await fetch(`${SITE}/segue/songs.js`, { cf: { cacheTtl: 3600 } });
       if (!file.ok) throw new Error('No song list');
-      const songs = (await file.text()).split('// From the same list')[0];
+      const pairs = readPairs(await file.text());
+      if (!pairs) throw new Error('No pairs in the song list');
       const out = await env.AI.run(MODEL, {
-        messages: [{ role: 'system', content: rules(songs) }, ...messages.map(({ role, content }) => ({ role, content }))],
+        messages: [{ role: 'system', content: rules(pairs) }, ...messages.map(({ role, content }) => ({ role, content }))],
         max_completion_tokens: 600,
         // Without this the model can spend its whole limit on hidden reasoning and return no answer.
         chat_template_kwargs: { enable_thinking: false },

@@ -8,9 +8,9 @@ A music player built around pairs of songs that blend into each other. Plain HTM
 - `chat.js`: the chat bot
 - `chat-service/`: a Cloudflare Worker that gives the public site a live AI
 
-## Turn on the live AI
+## How the live AI is set up
 
-Until this is done, the chat answers from `songs.js` with a built-in guide.
+The chat runs on Cloudflare and redeploys when this repository changes. If it is unavailable, the chat answers from `songs.js` with a built-in guide. To set it up again:
 
 1. Create a free Cloudflare account.
 2. Open Workers & Pages, choose Create application, then GitHub, and pick this repository.
