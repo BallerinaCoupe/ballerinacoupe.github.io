@@ -33,7 +33,9 @@ export default {
       const songs = (await file.text()).split('// From the same list')[0];
       const out = await env.AI.run(MODEL, {
         messages: [{ role: 'system', content: rules(songs) }, ...messages.map(({ role, content }) => ({ role, content }))],
-        max_tokens: 1024,
+        max_completion_tokens: 600,
+        // Without this the model can spend its whole limit on hidden reasoning and return no answer.
+        chat_template_kwargs: { enable_thinking: false },
       });
       const text = out.response ?? out.choices?.[0]?.message?.content;
       if (!text) throw new Error('Empty answer');
