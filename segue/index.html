@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Segue music player</title>
+<meta name="claude:search" content="A Liquid Glass music player about songs that blend into each other. Pick a pair, drag the crossfader to move from one song to the next, browse the library and longer sets, and ask the chat bot what to play after a song. Large colourful abstract covers behind clear glass panels. Also called a DJ transition app or an Apple Music style player.">
+<meta name="description" content="A music player built around pairs of songs that blend into each other, by Brandon Rodriguez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="mixes">
+<div class="scene" aria-hidden="true"><i id="bgA"></i><i id="bgB"></i></div>
+<svg width="0" height="0" aria-hidden="true" class="defs"><defs id="lenses"></defs></svg>
+
+<nav class="tabs glass" data-lens aria-label="Main">
+  <strong class="logo">Segue</strong>
+  <button type="button" data-go="mixes"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Mixes</button>
+  <button type="button" data-go="songs"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Songs</button>
+  <button type="button" data-go="sets"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></svg>Sets</button>
+  <button type="button" data-go="chat" class="only-small"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Chat</button>
+  <a class="home" href="https://ballerinacoupe.github.io/">Brandon Rodriguez</a>
+</nav>
+
+<main>
+  <section class="stage" id="stage" aria-label="Current mix">
+    <h1 id="title"></h1>
+    <div class="covers"><figure id="covA"></figure><figure id="covB"></figure></div>
+    <div class="fader">
+      <label for="fade" class="sr">Crossfader</label>
+      <span class="track glass"></span>
+      <span class="thumb glass" id="thumb" data-lens></span>
+      <input id="fade" type="range" min="0" max="100" value="0">
+    </div>
+    <div class="names">
+      <p id="nameA"></p>
+      <p id="nameB"></p>
+    </div>
+  </section>
+
+  <section class="view" id="mixes">
+    <header><h2>Mixes</h2><label class="find glass"><span class="sr">Search mixes</span><input id="findMix" type="search" placeholder="Song or artist"></label></header>
+    <div class="chips" id="artists" role="group" aria-label="Filter by artist"></div>
+    <div class="grid" id="mixGrid"></div>
+  </section>
+
+  <section class="view" id="songs">
+    <header><h2>Songs</h2><label class="find glass"><span class="sr">Search songs</span><input id="findSong" type="search" placeholder="Song or artist"></label></header>
+    <ul id="songList"></ul>
+  </section>
+
+  <section class="view" id="sets">
+    <header><h2>Sets</h2></header>
+    <p class="note">Each set follows the pairs from song to song, so every change is one Brandon picked.</p>
+    <div id="setList"></div>
+  </section>
+  <footer>Built by <a href="https://ballerinacoupe.github.io/">Brandon Rodriguez</a>. The cover art is drawn by code. Not affiliated with Apple or any artist here.</footer>
+</main>
+
+<aside class="chat glass" id="chat" aria-label="Chat">
+  <header><h2>Ask Segue</h2><p id="who">Built-in guide</p></header>
+  <div id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="asks"></div>
+  <form id="ask"><label class="sr" for="say">Message</label><input id="say" autocomplete="off" maxlength="400" placeholder="What goes after Go Gina?"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+</aside>
+
+<section class="player glass" data-lens aria-label="Player">
+  <span class="mini" id="mini"></span>
+  <div class="now"><strong id="nowTitle"></strong><span id="nowSub"></span></div>
+  <div class="keys">
+    <button type="button" id="like" aria-pressed="false" aria-label="Save this mix"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/></svg></button>
+    <button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="f" d="M7 4.500v15l12-7.500z"/></svg></button>
+    <button type="button" id="next" aria-label="Next mix"><svg viewBox="0 0 24 24"><path class="f" d="M4 5v14l9-7zM13 5v14l8-7z"/></svg></button>
+  </div>
+  <div class="bar"><b id="bar"></b></div>
+  <p class="source" id="source"></p>
+</section>
+
+<script src="songs.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

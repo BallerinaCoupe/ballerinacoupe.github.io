@@ -1,28 +1,10 @@
 // Edit these two lists to add a project or change a role.
 const projects = [
   {
-    title: 'Spotify redesign', img: 'spotify',
-    tech: 'React, Next.js, Recoil, Tailwind CSS',
-    text: "A responsive music player that runs on Spotify's API.",
-    code: 'https://github.com/brodriguezh/Spotify-Redesign',
-  },
-  {
-    title: 'Web 3.0 portfolio', img: 'spline',
-    tech: 'React, Spline, Framer Motion, Tailwind CSS, Firebase',
-    text: 'A personal site built around a 3D scene you can drag to orbit.',
-    code: 'https://github.com/brodriguezh/web-3.0-Spline',
-  },
-  {
-    title: 'Unichat', img: 'unichat',
-    tech: 'React, Firebase, Chat Engine',
-    text: 'A messenger with Google and Facebook sign-in, multiple rooms, image support and online status.',
-    code: 'https://github.com/brodriguezh/Chat-Engine-Messager-Clone',
-  },
-  {
-    title: 'YouTube rebuild', img: 'youtube',
-    tech: 'React, TypeScript, Redux, RapidAPI, Tailwind CSS',
-    text: 'Browse categories and channel pages, and play videos inside the app.',
-    code: 'https://github.com/brodriguezh/youtube-clone',
+    title: 'Segue', img: 'segue', link: 'segue/',
+    tech: 'JavaScript, Web Audio, SVG filters, iTunes Search API',
+    text: 'I keep a list of songs that blend well, so I built a player around it. Pick a pair, drag the crossfader from one song to the next, or ask the chat bot what to play after it.',
+    code: 'https://github.com/ballerinacoupe/ballerinacoupe.github.io/tree/HEAD/segue',
   },
 ];
 
@@ -68,9 +50,9 @@ const flows = [
   const $ = id => document.getElementById(id);
 
   $('shots').innerHTML = projects.map(p => `<article>
-    <img src="img/${p.img}.webp" alt="Screenshot of ${p.title}" loading="lazy" width="1400" height="780">
-    <h3>${p.title}</h3><p class="tech">${p.tech}</p><p>${p.text}</p>
-    <a href="${p.code}" aria-label="${p.title} code on GitHub">View code on GitHub</a></article>`).join('');
+    <img src="img/${p.img}.webp" alt="Screenshot of ${p.title}" loading="lazy" width="1950" height="1185">
+    <div><h3>${p.title}</h3><p class="tech">${p.tech}</p><p>${p.text}</p>
+    <p class="go"><a class="btn" href="${p.link}">Open ${p.title}</a><a class="txt" href="${p.code}">View code on GitHub</a></p></div></article>`).join('');
 
   $('flows').innerHTML = flows.map(f => `<article>
     <header><h3>${f.title}</h3><p>${f.org}</p></header>

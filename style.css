@@ -85,15 +85,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 #flows li{position:relative;display:flex;align-items:center;min-height:68px;padding:10px 14px;background:#4a1d50;border-radius:4px;font-weight:600;font-size:16px;line-height:1.25}
 #flows li:last-child{background:var(--peach);color:var(--plum)}
 #flows li+li::before{content:"";position:absolute;left:-17px;top:50%;width:9px;height:9px;border:solid var(--sun);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
-.shots{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 28px}
-.shots article{grid-column:span 5}
-.shots article:nth-child(4n+1),.shots article:nth-child(4n){grid-column:span 7}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:4px;border:1px solid var(--rule)}
-.shots article:nth-child(4n+1) img,.shots article:nth-child(4n) img{aspect-ratio:16/8.85}
-.shots h3{margin-top:18px}
-.shots p{margin-top:6px;color:var(--soft)}
+.shots{display:grid;gap:56px}
+.shots article{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:center}
+.shots img{display:block;width:100%;height:auto;border-radius:14px}
+.shots h3{font-size:34px}
+.shots p{margin-top:10px;color:var(--soft)}
 .shots .tech{color:var(--ink);font-weight:500;font-size:15px}
-.shots a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.shots .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:20px;color:var(--ink)}
 .blush{background:var(--blush)}
 .role{display:grid;grid-template-columns:1fr 1.6fr;gap:6px 56px;padding-block:28px;border-top:2px solid var(--rule)}
 #roles{margin-top:36px}
@@ -133,7 +131,7 @@ small{display:block;background:var(--near);text-align:center;font-size:14px;padd
   .kinds{grid-template-columns:minmax(0,1fr)}
   .kinds li{display:grid;grid-template-columns:112px 1fr;gap:0 18px;align-items:start}
   .kinds li svg{grid-row:1/3;margin:0}
-  .shots article:nth-child(n){grid-column:1/-1}
+  .shots article{grid-template-columns:minmax(0,1fr);gap:20px}
   .facts{grid-template-columns:1fr 1fr}
 }
 @media(max-width:460px){
