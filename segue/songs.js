@@ -120,10 +120,10 @@ const songs = {
   luv: ['Luv a Thug', 'Key Glock', 1591314539],
   perry: ['Perry Aye', 'A$AP Mob', 1271974871],
   bigbeat: ['The Big Big Beat', 'Azealia Banks', 1684400662],
-  switchit: ['Switch It (feat. Cakes da Killa & GAWD)', 'TOKiMONSTA'],
+  switchit: ['Switch It (feat. Cakes da Killa & GAWD)', 'TOKiMONSTA', 1748053144],
   ranout: ['Ran Out', 'JT', 1803715627],
   peanuts: ['Boiled Peanuts', 'Doechii', 1796274189],
-  memoir: ['Black Girl Memoir', 'Doechii'],
+  memoir: ['Black Girl Memoir', 'Doechii', 1538788669],
   queen: ['Queen Space', 'Ari Lennox & Summer Walker', 1639000616],
   never: ['Never Call Me (feat. Kurupt)', 'Jhené Aiko', 1440907494],
   best: ['Best Friend (feat. Doja Cat)', 'Saweetie', 1542954266],
@@ -141,14 +141,32 @@ const songs = {
   dade: ['Dade County Dreaming (feat. JT & Yung Miami)', 'Camila Cabello', 1755048232],
   money: ['Money Trees (feat. Jay Rock)', 'Kendrick Lamar', 1471277629],
   ring: ['Ring (feat. Kehlani)', 'Cardi B', 1368105804],
-  sideline: ['SideLine Watching (Hold Up)', 'Lil Uzi Vert'],
+  sideline: ['SideLine Watching (Hold Up)', 'Lil Uzi Vert', 1142356815],
   masterp: ['Master P (feat. Tay Keith)', 'Pooh Shiesty', 1552115290],
   thereal: ['see the real', '21 Savage', 1725240689],
   babe: ['Please Babe', 'KAYTRANADA', 1747040098],
   service: ['Acts of Service', 'Doja Cat', 1842222889],
   circuit: ['Circuit Board', 'Raveena', 1607279879],
   crew: ['Crew (feat. Brent Faiyaz & Shy Glizzy)', 'GoldLink', 1215426433],
-  nocomma: ['No Comma', 'Slayyyter'],
+  better: ['Better Than Me', 'Doja Cat', 1486263371],
+  trusted: ['Not To Be Trusted', 'HoodRich Pablo Juan & Danny Wolf', 1578416875],
+  giveit: ['Give It To Em', 'HoodRich Pablo Juan & Danny Wolf', 1578416794],
+  darkdays: ['dark days', '21 Savage & Mariah the Scientist', 1724495073],
+  wait: ['WAIT', 'Doechii', 1763934456],
+  lights: ['Lights', 'Ellie Goulding', 1440788691],
+  fakin: ["Ain't No Fakin It", 'Kodak Black', 986030388],
+  homicide: ['Double Homicide', 'cupcakKe', 1753351908],
+  dance: ['Dance With Me', '112', 599900039],
+  disco: ['I Like The Way You Are (Disco Shoes)', 'Joseline Hernandez', 1796621515],
+  sierra: ['Sierra Leone', 'Frank Ocean', 1440766139],
+  deathroll: ['DEATH ROLL', 'Doechii', 1763934463],
+  skedos: ['SKEDOS', 'Smino', 1441333956],
+  myman: ["Don't Talk To My Man", 'Ariana Grande'],
+  miami: ['Miami (feat. BIA)', 'Kali Uchis', 1358286041],
+  nobody: ['Nobody Does It Better (alt mix)', 'Ariana Grande'],
+  headhigh: ['HEADHIGH', 'Doja Cat', 1739235771],
+  juicy: ['Juicy', 'Doja Cat', 1453882731],
+  nocomma: ['No Comma', 'Slayyyter', 1761847107],
 };
 
 const mixes = `
@@ -243,13 +261,18 @@ brat365 > babe
 niagara > service
 circuit > silk
 circuit > crew
+better > trusted
+birds > darkdays
+wait > rain
+nohayley > lights
+missme > giveit
+fakin > homicide
+homicide > vegas
+shutup > dance
+disco > sierra
+deathroll > skedos
+myman > miami
+nobody > headhigh
+nobody > service
+juicy > boyismine
 `.trim().split('\n').map(line => line.split(' > '));
-
-// From the same list, waiting for an artist name before they can go in the app.
-const waiting = [
-  'Better Than Me > Not To Be Trusted', 'The Birds, Pt. 1 > Dark Days', 'Wait > Sunshine & Rain...', 'No Hay Ley Parte 2 > lights',
-  'Do You Miss Me at All > GIVE IT TO EM (feat. Saweetie)',
-  "Ain't No Fakin It > Double Homicide", 'Double Homicide > Heaven or Las Vegas', 'shut up > dance with me', 'I Like The Way You Are (Disco Shoes) > Sierra Leone',
-  'DEATH ROLL > SKEDOS', "Don't Talk To My Man > Miami (feat. BIA)",
-  'Nobody does it better (alt mix) > Headhigh', 'Nobody does it better (alt mix) > Act of Service', 'juicy > the boy',
-];
