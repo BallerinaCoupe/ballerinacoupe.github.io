@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brandon Rodriguez portfolio</title>
+<meta name="claude:search" content="Portfolio website of Brandon Rodriguez, a frontend developer in Atlanta. Opens on an illustrated Atlanta skyline whose time of day, office lights and Ferris wheel the visitor controls, followed by freelance work, support and data work, projects, experience and contact. Sunset peach, aubergine and yellow. Also called a personal site or developer portfolio.">
+<meta name="description" content="Brandon Rodriguez is a frontend developer in Atlanta working in React, Vue and TypeScript, with a background in SQL, APIs and data pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="hero" id="top" data-scene="golden">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top">Brandon Rodriguez</a>
+    <span><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span>
+  </nav>
+  <div class="wrap intro">
+    <h1>Frontend developer who knows what happens after you hit submit</h1>
+    <p>I build interfaces in React, Vue and TypeScript for freelance clients. I also support the systems behind them: SQL, APIs and data pipelines.</p>
+    <p class="cta"><a class="btn" href="#contact">Get in touch</a><a class="txt" href="#work">See what I do</a></p>
+  </div>
+  <svg class="city" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the Atlanta skyline with a Ferris wheel">
+    <circle id="sun" r="54"/>
+    <g id="town"></g>
+  </svg>
+  <form class="console" id="console" aria-label="Change the skyline">
+    <div class="wrap">
+      <output id="clock" for="hour">Atlanta, 6:00 pm</output>
+      <label>Time of day<input id="hour" type="range" min="5" max="23.75" step="0.25" value="18"></label>
+      <label>Office lights<input id="lights" type="range" min="0" max="100" value="45"></label>
+      <label class="sw"><input id="wheel-on" type="checkbox" role="switch" checked><i></i>Ferris wheel</label>
+      <button type="button" id="now">Atlanta right now</button>
+    </div>
+  </form>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="lead">
+      <h2>50+ client projects since 2020</h2>
+      <p>I have been freelancing as a frontend developer for clients that include e‑commerce and fintech companies. Here is what that work covers.</p>
+    </div>
+    <ul class="kinds">
+      <li>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect class="a" width="200" height="120"/><rect class="w" x="22" y="22" width="118" height="82" rx="6"/><path class="p" d="M22 28a6 6 0 0 1 6-6h106a6 6 0 0 1 6 6v10H22z"/><rect class="s" x="32" y="48" width="44" height="46" rx="3"/><path class="l" d="M86 54h42M86 66h42M86 78h26"/><rect class="d" x="124" y="42" width="48" height="78" rx="7"/><rect class="y" x="130" y="52" width="36" height="24" rx="3"/><path class="lw" d="M131 86h34M131 96h22"/></svg>
+        <h3>Responsive interfaces</h3>
+        <p>Designed and deployed in React, Vue and TypeScript, and made to behave the same across browsers and screen sizes.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect class="d" width="200" height="120"/><rect class="w" x="24" y="20" width="152" height="24" rx="5"/><path class="l" d="M34 32h52"/><path class="ok" d="m154 32 5 5 9-10"/><rect class="w" x="24" y="52" width="152" height="24" rx="5"/><path class="l" d="M34 64h78"/><path class="ok" d="m154 64 5 5 9-10"/><rect class="y" x="24" y="86" width="64" height="22" rx="11"/></svg>
+        <h3>Custom form builders</h3>
+        <p>Built in HTML, CSS and JavaScript, with fields that validate in real time against REST APIs and SQL data.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><rect class="y" width="200" height="120"/><path class="ln" d="M52 60h48M100 60l46-30M100 60l46 30"/><rect class="d" x="22" y="42" width="44" height="36" rx="6"/><circle class="p" cx="104" cy="60" r="17"/><rect class="w" x="136" y="14" width="42" height="32" rx="6"/><rect class="w" x="136" y="74" width="42" height="32" rx="6"/><path class="l" d="M146 30h22M146 90h22"/></svg>
+        <h3>AI-assisted builds</h3>
+        <p>GitHub Copilot to generate UI components and TensorFlow.js for interactions, cutting development time by 30%.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band night" id="systems">
+  <div class="wrap lead">
+    <h2>I also keep the data arriving</h2>
+    <p>I support the systems behind fast food franchises at PAR OPS (Delaget) and school systems at Softdocs. Here is the path the data takes at each job, and where I step in.</p>
+  </div>
+  <div class="wrap" id="flows"></div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="lead">
+      <h2>Projects you can read the code for</h2>
+      <p>Four React builds, each with its source on GitHub. The Spotify, YouTube and Messenger projects are practice rebuilds and are not affiliated with those companies.</p>
+    </div>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section class="band blush" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div id="roles"></div>
+    <div class="facts">
+      <div><h3>I build with</h3><p>HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue, Firebase, SQL, REST APIs</p></div>
+      <div><h3>I support with</h3><p>Postman, Datadog, ConnectWise, NinjaOne, LogMeIn, Bomgar, Frontegg</p></div>
+      <div><h3>Education</h3><p>Computer Programming, Gwinnett Technical College. GPA 4.0</p></div>
+      <div><h3>Languages</h3><p>English and Spanish</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact" data-scene="night">
+  <div class="wrap">
+    <h2>Have something to build?</h2>
+    <p>Write to me in English or Spanish.</p>
+    <p class="mail"><a href="mailto:brdzh.business@gmail.com">brdzh.business@gmail.com</a><button type="button" class="btn" id="copy">Copy email</button></p>
+    <p class="links"><a href="https://github.com/brodriguezh">GitHub</a><a href="https://www.linkedin.com/in/brandon-rodriguez-48b46519b/">LinkedIn</a><a href="#top">Back to top</a></p>
+  </div>
+  <svg class="city" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#town"/></svg>
+  <small>© <span id="year">2026</span> Brandon Rodriguez, Atlanta, Georgia</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
