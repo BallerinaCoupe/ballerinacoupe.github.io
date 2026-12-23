@@ -100,6 +100,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .role header p{color:var(--soft)}
 .role .bar{grid-column:1/-1;position:relative;height:36px;margin-bottom:14px}
 .role .bar b{position:absolute;right:0;top:0;bottom:0;border-radius:18px 0 0 18px;background:var(--peach);color:#2b1030;font:600 15px/36px "Instrument Sans",sans-serif;padding-left:18px;white-space:nowrap}
+.role .bar .ended{border-radius:18px}
 .role .about{font-size:15px;margin-top:6px;max-width:30em}
 .facts{display:grid;grid-template-columns:1.3fr 1.3fr 1fr .8fr;gap:28px 40px;padding-top:32px;border-top:2px solid var(--rule)}
 .facts p{margin-top:8px;color:var(--soft)}

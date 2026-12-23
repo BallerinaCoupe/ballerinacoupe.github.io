@@ -26,12 +26,8 @@ const projects = [
   },
 ];
 
-// "from" is [year, month]. Every role is drawn as running to today.
+// "from" is [year, month]. A role with no "to" is drawn as running to today.
 const roles = [
-  {
-    title: 'Frontend developer', org: 'Self-employed, remote', from: [2020, 9], since: 'Since Sept 2020',
-    text: 'Interfaces, form builders and API integrations for 50+ client projects.',
-  },
   {
     title: 'Support analyst', org: 'PAR OPS (Delaget), remote',
     about: 'Restaurant analytics and back-office software, part of PAR Technology.', from: [2023, 3], since: 'Since March 2023',
@@ -41,6 +37,10 @@ const roles = [
     title: 'Client support technician', org: 'Softdocs, remote',
     about: 'Document management and process automation for education and government.', from: [2024, 8], since: 'Since Aug 2024',
     text: 'Support school systems on Central, Content and Doc e Serve: custom forms and workflows, SQL and API integrations, document storage, check printing, and user roles and permissions.',
+  },
+  {
+    title: 'Frontend developer', org: 'Self-employed, remote', from: [2020, 9], to: [2025, 2], since: 'Sept 2020 to early 2025',
+    text: 'Built interfaces, form builders and API integrations for 50+ client projects.',
   },
 ];
 
@@ -79,9 +79,10 @@ const flows = [
 
   const today = new Date();
   const months = ([y, m]) => (today.getFullYear() - y) * 12 + today.getMonth() + 1 - m;
+  const ended = r => r.to ? months(r.to) : 0;
   const longest = Math.max(...roles.map(r => months(r.from)));
   $('roles').innerHTML = roles.map(r => `<article class="role">
-    <div class="bar"><b style="width:${months(r.from) / longest * 100}%">${r.since}</b></div>
+    <div class="bar"><b${r.to ? ' class="ended"' : ''} style="width:${(months(r.from) - ended(r)) / longest * 100}%;right:${ended(r) / longest * 100}%">${r.since}</b></div>
     <header><h3>${r.title}</h3><p>${r.org}</p>${r.about ? `<p class="about">${r.about}</p>` : ''}</header><p>${r.text}</p></article>`).join('');
   $('year').textContent = today.getFullYear();
 
