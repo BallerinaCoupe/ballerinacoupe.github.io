@@ -1,6 +1,6 @@
 // The chat bot. On claude.ai the preview asks Claude; on the public site it asks the
 // service at chatUrl (see chat-service/). With neither, the built-in guide answers from songs.js.
-const chatUrl = '';
+const chatUrl = 'https://segue-chat.brdzh-personal.workers.dev';
 {
   const log = $('log'), history = [];
   let sample = null, busy = false;
@@ -61,7 +61,7 @@ ${mixes.map(([a, b]) => `${nice(a)} > ${nice(b)}`).join('\n')}`;
         turns[0].content = `${rules()}\n\nThe person says: ${turns[0].content}`;
         ({ text } = await sample(turns, { tools, cache: false, onText: r => { el.textContent = r.text; log.scrollTop = log.scrollHeight; } }));
       } else if (chatUrl) {
-        const r = await fetch(chatUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: recent }) });
+        const r = await fetch(chatUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: recent }), signal: AbortSignal.timeout(30000) });
         if (!r.ok) throw new Error(r.status);
         ({ text } = await r.json());
       }
