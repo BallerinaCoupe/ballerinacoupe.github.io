@@ -7,25 +7,25 @@ const Decks = (() => {
   const found = new Map();
 
   // Apple's search API, called the documented way for other sites (a script with a callback).
-  const search = term => new Promise((resolve, reject) => {
+  const ask = (path, query) => new Promise((resolve, reject) => {
     const name = 'found' + Math.random().toString(36).slice(2), tag = document.createElement('script');
     const end = (fn, v) => { clearTimeout(timer); tag.remove(); window[name] = () => {}; fn(v); };
     const timer = setTimeout(() => end(reject, new Error('timeout')), 7000);
     window[name] = data => end(resolve, data.results || []);
     tag.onerror = () => end(reject, new Error('blocked'));
-    tag.src = `https://itunes.apple.com/search?${new URLSearchParams({ term, media: 'music', entity: 'song', limit: 15, country: 'US', callback: name })}`;
+    tag.src = `https://itunes.apple.com/${path}?${new URLSearchParams({ ...query, entity: 'song', country: 'US', callback: name })}`;
     document.head.append(tag);
   });
   const onHost = (url, host) => { try { const u = new URL(url); return u.protocol === 'https:' && u.hostname.endsWith(host); } catch { return false; } };
 
   const lookup = id => {
     if (!found.has(id)) {
-      const [title, artist] = songs[id], lead = artist.split(/,| & /)[0];
-      found.set(id, search(`${title.replace(/\*+/g, ' ').replace(/\(feat.*?\)/, '')} ${lead}`).then(list => {
-        const hit = list.find(r => {
-          const t = plain(r.trackName || ''), want = plain(title);
-          return onHost(r.previewUrl, '.apple.com') && plain(r.artistName).includes(plain(lead)) && t && (t.startsWith(want) || want.startsWith(t));
-        });
+      const [title, artist, track] = songs[id], lead = artist.split(/,| & /)[0];
+      const other = s => /instrumental|remix|live|version|karaoke/i.test(s);
+      const asked = track ? ask('lookup', { id: track }) : ask('search', { term: `${title.replace(/\(feat.*?\)/, '')} ${lead}`, media: 'music', limit: 50 });
+      found.set(id, asked.then(list => {
+        const hit = list.find(r => onHost(r.previewUrl, '.apple.com') && (r.trackId === track ||
+          (plain(r.artistName).includes(plain(lead)) && plain(r.trackName) === plain(title) && (other(title) || !other(r.trackName)))));
         return hit ? {
           audio: hit.previewUrl,
           art: onHost(hit.artworkUrl100, '.mzstatic.com') ? hit.artworkUrl100.replace('100x100', '600x600') : '',
@@ -97,7 +97,7 @@ const Decks = (() => {
         if (this.on) this.start();
       });
     }
-    beat() { this.kind = 'beat'; this.info = null; if (this.on) this.start(); }
+    beat() { this.kind = 'beat'; this.info = null; if (this.on) this.start(); this.changed?.(); }
     // Browsers only allow sound that starts from a tap, so both decks are opened on the first one.
     unlock() { if (this.opened) return; this.opened = true; if (!this.on && this.kind !== 'preview') { this.el.src = SILENCE; this.el.play().catch(() => {}); } }
     start() {

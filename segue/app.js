@@ -55,6 +55,7 @@ const A = () => decks[st.cur], B = () => decks[1 - st.cur];
 const now = () => [st.queue[st.at], st.queue[st.at + 1]];
 const same = (m, a, b) => m[0] === a && m[1] === b;
 
+decks.forEach(d => { d.changed = () => { if (st.queue.length) paint(); }; });
 const load = (deck, id) => deck.load(id).then(() => { if (deck.id === id) paint(); });
 const setQueue = (queue, play = true) => {
   Object.assign(st, { queue, at: 0, x: 0, manual: false });

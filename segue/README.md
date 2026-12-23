@@ -13,5 +13,6 @@ A music player built around pairs of songs that blend into each other. Plain HTM
 Until this is done, the chat answers from `songs.js` with a built-in guide.
 
 1. Create a free Cloudflare account.
-2. In `chat-service/`, run `npx wrangler deploy` and sign in when asked.
-3. Put the address it prints into `chatUrl` at the top of `chat.js`.
+2. Open Workers & Pages, choose Create application, then GitHub, and pick this repository.
+3. Name the Worker `segue-chat`, set the root directory to `segue/chat-service` and the Git branch to the one this site publishes from. Save and deploy.
+4. Put the `workers.dev` address it gives you into `chatUrl` at the top of `chat.js`.
