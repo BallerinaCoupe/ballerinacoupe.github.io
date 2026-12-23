@@ -35,7 +35,7 @@ export default {
     if (!success) return send({ error: 'Too many messages' }, 429);
 
     try {
-      const file = await fetch(`${SITE}/segue/songs.js`, { cf: { cacheTtl: 3600 } });
+      const file = await fetch(`${SITE}/segue/songs.js?for=chat`, { cf: { cacheTtl: 60 } });
       if (!file.ok) throw new Error('No song list');
       const pairs = readPairs(await file.text());
       if (!pairs) throw new Error('No pairs in the song list');
